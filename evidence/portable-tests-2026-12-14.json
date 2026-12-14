@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-14",
+  "scope": "integrated local source regression tests",
+  "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+  "runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "passed": 67,
+  "failed": 0,
+  "elapsedSeconds": 3.249,
+  "groups": {
+    "bootstrapBoundaries": 22,
+    "migration": 45
+  },
+  "sourceSha256": {
+    "tools/migration_check.py": "943e35b69113825067ff932156d6a14ac4515c0392d1b26ac357641acad28b6f",
+    "tests/test_migration_check.py": "6c424a51b7bafb517245149f7de80d05b132fadba2860e2ccc8cd0a5fd7b6ee7",
+    "tests/test_boundaries.py": "337584c9be1a84f07a18c8cf85766016b5febaa1fee551f5cfb6c3297e57ae42",
+    "scripts/fetch_verified.py": "9ef9e29ddda07ac40870d240a94215826e7cf568f55d5fc6845fed83748ecc7d",
+    "scripts/forge_admin.py": "dccad0f9acb87a8c69e0cdda52e20741d7d8a0594cc0fec6cd048e021b059265",
+    "scripts/acceptance.py": "b3a5628b55dd0101d38aa2628b6ebf1a20a9a64e84e637b1d0ea83c7fd03ac1e",
+    "upstream.lock.json": "f9094c4b2d6c33832d32bf5e8c8d77f3f7f35d94edfc9052a07f812c8e366dac"
+  },
+  "limitations": [
+    "Local regression tests do not establish public hosting, container execution or a live independent CI service.",
+    "Hashes establish file identity and are not authenticated attestations."
+  ]
+}

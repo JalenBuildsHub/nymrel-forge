@@ -1,0 +1,42 @@
+name: Report a platform problem
+description: Share a minimal reproduction and the behavior you observed.
+title: '[Problem] '
+body:
+  - type: markdown
+    attributes:
+      value: Use a synthetic reproduction. Never paste credentials, private code, customer data, or unreviewed logs.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Bootstrap or restore
+        - Migration verification
+        - Git hosting or collaboration
+        - Documentation or usability
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Exact source revision and engine version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Give the smallest synthetic setup, commands or actions that reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Environment and uncertainty
+      description: State platform, relevant versions, and what you could not verify.

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+runtime/
+state/
+backups/
+*.db
+*.sqlite*
+*.key
+*.pem
+*.tar.gz
+*.zip
+downloads/
+.DS_Store

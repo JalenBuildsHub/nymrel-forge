@@ -1,0 +1,31 @@
+name: Share an independent retest
+description: Record an observed result for an exact source revision.
+title: '[Retest] '
+body:
+  - type: markdown
+    attributes:
+      value: Report only what ran. Configuration review, local acceptance and hosted acceptance are different evidence levels. Review all content before posting.
+  - type: input
+    id: revision
+    attributes:
+      label: Source revision and environment
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: Commands or actions performed
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results, including failure or denial cases
+    validations:
+      required: true
+  - type: textarea
+    id: omissions
+    attributes:
+      label: Checks not performed and remaining limitations
+    validations:
+      required: true

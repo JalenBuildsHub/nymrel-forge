@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "completedAt": "2026-12-14T23:09:02.269116+00:00",
+  "scope": "synthetic local loopback integration",
+  "forgejoVersion": "15.0.13",
+  "binarySha256": "6c37fb0e4aa4525391b46c8682fa86c83efa09e1bd9fb90b0acfd6e6e01321ae",
+  "bootstrapSourceSha256": {
+    "scripts/acceptance.py": "b3a5628b55dd0101d38aa2628b6ebf1a20a9a64e84e637b1d0ea83c7fd03ac1e",
+    "scripts/forge_admin.py": "dccad0f9acb87a8c69e0cdda52e20741d7d8a0594cc0fec6cd048e021b059265",
+    "scripts/fetch_verified.py": "9ef9e29ddda07ac40870d240a94215826e7cf568f55d5fc6845fed83748ecc7d",
+    "upstream.lock.json": "f9094c4b2d6c33832d32bf5e8c8d77f3f7f35d94edfc9052a07f812c8e366dac"
+  },
+  "checks": [
+    {
+      "check": "loopback Forgejo health",
+      "result": "pass",
+      "detail": {
+        "database": "pass",
+        "cache": "pass"
+      }
+    },
+    {
+      "check": "three active non-admin synthetic accounts",
+      "result": "pass"
+    },
+    {
+      "check": "same repository name in two isolated owner namespaces",
+      "result": "pass"
+    },
+    {
+      "check": "authenticated native Git HTTP pushes and clones for both owners",
+      "result": "pass"
+    },
+    {
+      "check": "cross-owner private API and Git denied",
+      "result": "pass",
+      "detail": {
+        "attacker": "bob-pilot",
+        "owner": "alice-pilot",
+        "apiStatus": 404,
+        "gitExit": 128
+      }
+    },
+    {
+      "check": "cross-owner private API and Git denied",
+      "result": "pass",
+      "detail": {
+        "attacker": "alice-pilot",
+        "owner": "bob-pilot",
+        "apiStatus": 404,
+        "gitExit": 128
+      }
+    },
+    {
+      "check": "anonymous private repository API denied",
+      "result": "pass",
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "check": "native SSH clone and branch push with pinned local host key",
+      "result": "pass",
+      "detail": {
+        "head": "dc90a761bfb434011410c30c831b335124adb379"
+      }
+    },
+    {
+      "check": "merge blocked before required independent approval",
+      "result": "pass",
+      "detail": {
+        "status": 405
+      }
+    },
+    {
+      "check": "stale expected head rejected",
+      "result": "pass",
+      "detail": {
+        "status": 409
+      }
+    },
+    {
+      "check": "issue, independent review, protected merge and fetched result",
+      "result": "pass",
+      "detail": {
+        "issue": 1,
+        "pullRequest": 2,
+        "reviewId": 1,
+        "mergeCommit": "a6de0f727b320f4e957037f526e88e3bf50161e9"
+      }
+    },
+    {
+      "check": "online backup refused to avoid inconsistent snapshots",
+      "result": "pass"
+    },
+    {
+      "check": "cold restore preserves all Git refs, objects, issues, reviews, merge and account isolation",
+      "result": "pass",
+      "detail": {
+        "backupSha256": "f9f086fcebe2373451c0be6a781d5790c6a6df74b84db98b29c9483c27f906a4",
+        "filesVerified": 107,
+        "databaseIntegrity": "ok",
+        "restoredGitPush": "passed"
+      }
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "productionDataUsed": false,
+  "githubUsedForRuntime": false,
+  "publicHostingVerified": false,
+  "actionsEnabled": false,
+  "packagesEnabled": false,
+  "federationEnabled": false,
+  "bothInstancesStopped": true,
+  "privateReceiptSha256": "cc85ba1c691cfdd9b93f34483fe4afe158352e30e6354147fd6a1bf32910a308",
+  "boundaryTests": {
+    "passed": 22,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -v",
+    "testSourceSha256": "337584c9be1a84f07a18c8cf85766016b5febaa1fee551f5cfb6c3297e57ae42",
+    "coverage": [
+      "archive path/link/duplicate/corruption rejection",
+      "refuse live and incomplete backups",
+      "private files and no source-local state",
+      "immutable binary publication",
+      "lifecycle locking",
+      "PID and pidfd identity",
+      "incomplete restore start/account/backup gates",
+      "optimized acceptance mode rejection"
+    ]
+  },
+  "upstreamVerification": {
+    "sha256": "6c37fb0e4aa4525391b46c8682fa86c83efa09e1bd9fb90b0acfd6e6e01321ae",
+    "publishedChecksumMatched": true,
+    "signatureValid": true,
+    "primaryFingerprint": "EB114F5E6C0DC2BCDD183550A4B61A2DC5923710",
+    "validsig": "[GNUPG:] VALIDSIG 3BF4E813F84812411DA01E5BC4186DF66F4B6750 2026-12-10 1796908621 0 4 0 22 8 00 EB114F5E6C0DC2BCDD183550A4B61A2DC5923710",
+    "versionOutput": "forgejo version 15.0.13+gitea-1.22.0 (release name 15.0.13) built with GNU Make 4.4.1, go1.26.11 : bindata, timetzdata, sqlite, sqlite_unlock_notify",
+    "binaryUrl": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64",
+    "signatureUrl": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.asc",
+    "keyUrl": "https://openpgpkey.forgejo.org/.well-known/openpgpkey/forgejo.org/hu/dj3498u4hyyarh35rkjfnghbjxug6b19"
+  },
+  "packagedFetcher": {
+    "status": "signature-and-checksum-verified",
+    "version": "15.0.13",
+    "sha256": "6c37fb0e4aa4525391b46c8682fa86c83efa09e1bd9fb90b0acfd6e6e01321ae",
+    "primaryFingerprint": "EB114F5E6C0DC2BCDD183550A4B61A2DC5923710"
+  },
+  "containerDeployment": {
+    "configurationParsed": true,
+    "runtimeExecuted": false,
+    "reason": "Docker and Podman unavailable"
+  },
+  "limitations": [
+    "Synthetic local acceptance only; no production data or public hosting tested.",
+    "Owner namespaces were tested; organization/team/fork permissions require further acceptance.",
+    "Actions, packages, federation, LFS serving, mail and external identity are disabled.",
+    "Native backup helpers do not manage the separate Compose deployment.",
+    "Cold backup contains synthetic private credentials; backup bytes were not published."
+  ]
+}

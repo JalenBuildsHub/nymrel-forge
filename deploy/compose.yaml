@@ -1,0 +1,74 @@
+# Source configuration only. Container runtime acceptance is still required.
+# The official multi-platform index digest was read and hashed on 2026-12-14.
+services:
+  forge:
+    image: codeberg.org/forgejo/forgejo@sha256:a05953aea0bb35ddd226309964ce06adf8d2eaba0efe31f3583a0c1eed483a48
+    restart: unless-stopped
+    environment:
+      USER_UID: ${FORGE_UID:-1000}
+      USER_GID: ${FORGE_GID:-1000}
+      FORGEJO____APP_NAME: Nymrel Forge — private pilot
+      FORGEJO__server__DOMAIN: ${FORGE_DOMAIN:-127.0.0.1}
+      FORGEJO__server__ROOT_URL: ${FORGE_ROOT_URL:-http://127.0.0.1:3300/}
+      FORGEJO__server__HTTP_PORT: "3000"
+      FORGEJO__server__SSH_PORT: ${FORGE_SSH_PORT:-2222}
+      FORGEJO__server__LFS_START_SERVER: "false"
+      FORGEJO__database__DB_TYPE: sqlite3
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__security__SECRET_KEY_URI: file:/run/secrets/forge_secret_key
+      FORGEJO__security__INTERNAL_TOKEN_URI: file:/run/secrets/forge_internal_token
+      FORGEJO__security__DISABLE_GIT_HOOKS: "true"
+      FORGEJO__security__IMPORT_LOCAL_PATHS: "false"
+      FORGEJO__security__DISABLE_QUERY_AUTH_TOKEN: "true"
+      FORGEJO__security__REVERSE_PROXY_LIMIT: "0"
+      FORGEJO__security__REVERSE_PROXY_TRUSTED_PROXIES: 127.0.0.0/8,::1/128
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__service__REQUIRE_SIGNIN_VIEW: "true"
+      FORGEJO__service__ENABLE_REVERSE_PROXY_AUTHENTICATION: "false"
+      FORGEJO__service__ENABLE_REVERSE_PROXY_AUTHENTICATION_API: "false"
+      FORGEJO__service__ENABLE_REVERSE_PROXY_AUTO_REGISTRATION: "false"
+      FORGEJO__service__ENABLE_NOTIFY_MAIL: "false"
+      FORGEJO__openid__ENABLE_OPENID_SIGNIN: "false"
+      FORGEJO__openid__ENABLE_OPENID_SIGNUP: "false"
+      FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION: "false"
+      FORGEJO__oauth2__ENABLED: "false"
+      FORGEJO__oauth2__JWT_SECRET_URI: file:/run/secrets/forge_oauth2_jwt_secret
+      FORGEJO__repository__DEFAULT_PRIVATE: private
+      FORGEJO__repository__FORCE_PRIVATE: "true"
+      FORGEJO__repository__DISABLED_REPO_UNITS: repo.actions,repo.packages
+      FORGEJO__actions__ENABLED: "false"
+      FORGEJO__packages__ENABLED: "false"
+      FORGEJO__federation__ENABLED: "false"
+      FORGEJO__mailer__ENABLED: "false"
+      FORGEJO__session__COOKIE_SECURE: ${FORGE_COOKIE_SECURE:-false}
+      FORGEJO__picture__DISABLE_GRAVATAR: "true"
+      FORGEJO__picture__ENABLE_FEDERATED_AVATAR: "false"
+    ports:
+      - "127.0.0.1:${FORGE_HTTP_PORT:-3300}:3000"
+      - "127.0.0.1:${FORGE_SSH_PORT:-2222}:22"
+    volumes:
+      - "${FORGE_STATE_DIR:?Use prepare_container.py and --env-file}/data:/data"
+    secrets:
+      - forge_secret_key
+      - forge_internal_token
+      - forge_oauth2_jwt_secret
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--output-document=-", "http://127.0.0.1:3000/api/healthz"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+secrets:
+  forge_secret_key:
+    file: "${FORGE_STATE_DIR:?}/secrets/secret_key"
+  forge_internal_token:
+    file: "${FORGE_STATE_DIR:?}/secrets/internal_token"
+  forge_oauth2_jwt_secret:
+    file: "${FORGE_STATE_DIR:?}/secrets/oauth2_jwt_secret"

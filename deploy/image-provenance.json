@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-14",
+  "source": "official Forgejo OCI registry",
+  "tag": "codeberg.org/forgejo/forgejo:15.0.13",
+  "image": "codeberg.org/forgejo/forgejo@sha256:a05953aea0bb35ddd226309964ce06adf8d2eaba0efe31f3583a0c1eed483a48",
+  "indexUrl": "https://codeberg.org/v2/forgejo/forgejo/manifests/15.0.13",
+  "indexSha256": "a05953aea0bb35ddd226309964ce06adf8d2eaba0efe31f3583a0c1eed483a48",
+  "indexBytes": 2385,
+  "headerAndBodyHashMatched": true,
+  "linuxAmd64Manifest": "sha256:68970fbcab770120e532735becab348958926fce087184c798e0cc956e33e2f8",
+  "linuxAmd64Config": "sha256:ca7503e9ff8e087c23ae05200393c0e89712035c89ada13716e7a90c490671ed",
+  "configAndManifestHashesMatchedDescriptors": true,
+  "declaredVolume": "/data",
+  "declaredPorts": [
+    "22/tcp",
+    "3000/tcp"
+  ],
+  "containerRuntimeExecuted": false,
+  "containerSignatureVerified": false,
+  "note": "Registry reads authenticate digest identity. Native binary GPG verification is separate and does not establish an OCI signature.",
+  "standardImageConfigPath": "/data/gitea/conf/app.ini",
+  "setupSourceUrl": "https://codeberg.org/forgejo/forgejo/raw/tag/v15.0.13/docker/root/etc/s6/gitea/setup",
+  "setupSourceSha256": "4c9aa59184d13657591c46e29f289f1f9a09ea938c985d654e7099d6804c531a"
+}

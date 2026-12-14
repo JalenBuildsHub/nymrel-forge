@@ -1,0 +1,33 @@
+name: Verify Nymrel Forge
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  portable:
+    name: Portable source and migration checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify supported runtime
+        run: python3 -c 'import sys; assert sys.version_info >= (3, 12)'
+      - name: Run local repository and lifecycle regression tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Record exact checked source
+        run: git rev-parse HEAD

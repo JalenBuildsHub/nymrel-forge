@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "product": "Forgejo",
+  "channel": "LTS",
+  "version": "15.0.13",
+  "platform": "linux-amd64",
+  "releasedAt": "2026-12-10",
+  "supportUntil": "2027-07-15",
+  "binaryName": "forgejo-15.0.13-linux-amd64",
+  "binaryUrl": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64",
+  "compressedUrl": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.xz",
+  "signatureUrl": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.asc",
+  "checksumUrl": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.sha256",
+  "sha256": "6c37fb0e4aa4525391b46c8682fa86c83efa09e1bd9fb90b0acfd6e6e01321ae",
+  "releaseKeyUrl": "https://openpgpkey.forgejo.org/.well-known/openpgpkey/forgejo.org/hu/dj3498u4hyyarh35rkjfnghbjxug6b19",
+  "releaseKeyFingerprint": "EB114F5E6C0DC2BCDD183550A4B61A2DC5923710",
+  "verifiedAt": "2026-12-14",
+  "sources": [
+    "https://forgejo.org/releases/15.x/",
+    "https://forgejo.org/download/",
+    "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/tags/v15.0.13"
+  ]
+}

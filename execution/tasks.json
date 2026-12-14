@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "initiative": "nymrel-forge",
+  "scope": "Independent Git hosting and full developer collaboration platform",
+  "createdAt": "2026-12-14",
+  "statusMeaning": "Project planning records, not a runtime scheduler or live ownership claims",
+  "defaultOwner": "Nymrel Forge maintainers",
+  "tasks": [
+    {
+      "id": "F-001",
+      "title": "Define full replacement scope and choose independent engines",
+      "status": "complete",
+      "dependsOn": [],
+      "evidence": [
+        "ROADMAP.md",
+        "docs/ARCHITECTURE.md",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "acceptance": "Explicit full-platform scope, upstream licensing, engine/CI separation, compatibility limits and migration gates documented"
+    },
+    {
+      "id": "F-002",
+      "title": "Prove the independent Git and collaboration core",
+      "status": "complete",
+      "dependsOn": [
+        "F-001"
+      ],
+      "evidence": [
+        "docs/ACCEPTANCE.md",
+        "evidence/bootstrap-acceptance-2026-12-14.json",
+        "evidence/portable-tests-2026-12-14.json"
+      ],
+      "acceptance": "Verified upstream artifact; real HTTP/SSH clone/push; same-name tenant isolation; issue/PR/review; approval and expected-head denial; cold restore; final source-bound acceptance",
+      "completedOn": "2026-12-14"
+    },
+    {
+      "id": "F-003",
+      "title": "Implement read-only Git and LFS migration evidence",
+      "status": "complete",
+      "dependsOn": [
+        "F-001"
+      ],
+      "evidence": [
+        "tools/migration_check.py",
+        "tests/test_migration_check.py",
+        "docs/MIGRATION.md",
+        "evidence/portable-tests-2026-12-14.json"
+      ],
+      "acceptance": "Detect missing or changed refs/history/LFS, corruption, shallow/partial copies, malformed evidence and inspection limits; never auto-approve cutover",
+      "completedOn": "2026-12-14"
+    },
+    {
+      "id": "F-004",
+      "title": "Commission a persistent hosted synthetic pilot",
+      "status": "blocked",
+      "dependsOn": [
+        "F-002",
+        "F-003"
+      ],
+      "evidence": [],
+      "blocker": "No admitted persistent host inside the existing spending boundary; provider plan activation remains unresolved",
+      "acceptance": "Host admission, cost boundary, HTTPS, independent owner login, persistent storage, resource limits, restart/restore and private access verified on actual host"
+    },
+    {
+      "id": "F-005",
+      "title": "Run one independent isolated CI workflow",
+      "status": "planned",
+      "dependsOn": [
+        "F-004"
+      ],
+      "evidence": [],
+      "acceptance": "Woodpecker configured with verified immutable images and isolated worker; exact-head success plus intentional failure; no production secrets or forge data mounts; retained bounded evidence"
+    },
+    {
+      "id": "F-006",
+      "title": "Verify permissions and recovery across all enabled surfaces",
+      "status": "planned",
+      "dependsOn": [
+        "F-004"
+      ],
+      "evidence": [],
+      "acceptance": "Organizations, same-name repositories, role changes, account recovery, LFS and every enabled artifact/registry surface pass allowed/denied identity tests and recovery"
+    },
+    {
+      "id": "F-007",
+      "title": "Integrate task claims and resumable human-agent work",
+      "status": "planned",
+      "dependsOn": [
+        "F-004",
+        "F-006"
+      ],
+      "evidence": [],
+      "acceptance": "Adapter to existing provider-neutral task contracts; scoped claims, lease expiry, competing-claim rejection, checkpoints, uncertain-effect holds, audited override and independent forge operation"
+    },
+    {
+      "id": "F-008",
+      "title": "Connect build failures to Fix Commons evidence",
+      "status": "planned",
+      "dependsOn": [
+        "F-005"
+      ],
+      "evidence": [],
+      "acceptance": "One actual synthetic failed build links to a candidate recipe; exact-source retest and failure reason preserved; no private logs published automatically"
+    },
+    {
+      "id": "F-009",
+      "title": "Migrate the first selected low-risk repository",
+      "status": "planned",
+      "dependsOn": [
+        "F-003",
+        "F-005",
+        "F-006"
+      ],
+      "evidence": [],
+      "acceptance": "Git/LFS and collaboration metadata reconciliation, workflow gate parity, integrations, frozen final delta, one canonical writer and tested rollback"
+    },
+    {
+      "id": "F-010",
+      "title": "Open a controlled community beta",
+      "status": "planned",
+      "dependsOn": [
+        "F-007",
+        "F-008",
+        "F-009"
+      ],
+      "evidence": [],
+      "acceptance": "Invites, recovery, moderation, quotas, private vulnerability reporting, operational ownership and independent contributor retests; honest supported feature matrix"
+    },
+    {
+      "id": "F-011",
+      "title": "Expand releases, packages, search, projects and security",
+      "status": "planned",
+      "dependsOn": [
+        "F-010"
+      ],
+      "evidence": [],
+      "acceptance": "Feature-specific access, integrity, retention, compatibility and user-flow evidence before each enabled surface is advertised"
+    },
+    {
+      "id": "F-012",
+      "title": "Deliver native review clients and editor integrations",
+      "status": "planned",
+      "dependsOn": [
+        "F-006",
+        "F-010"
+      ],
+      "evidence": [],
+      "acceptance": "Working repository/review/build flows; compiled iOS/Android clients with device acceptance; documented CLI/API/editor contracts; releases recorded separately"
+    }
+  ]
+}
